@@ -295,6 +295,8 @@ github
 When prompted during initial clone, sign in to GitHub.com (password in BitWarden).
 **Do not** proactively log in via the browser — wait for GitHub Desktop to request it to avoid an infinite authorization loop.
 
+See [INSTALL_git](INSTALL_git.md) for command-line Git configuration, tagging, and tag restoration/revert procedures.
+
 ---
 
 ## 4. Install Applications

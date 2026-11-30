@@ -104,6 +104,8 @@ sudo pacman -S github-desktop
 sudo pacman -S git
 ```
 
+See [INSTALL_git](INSTALL_git.md) for command-line Git configuration, tagging, and tag restoration/revert procedures.
+
 **From CachyOS Package Installer menu (:**
 - `audacity`
 - `Code`
@@ -518,6 +520,8 @@ gh auth token
 
 
 ### Git Maintenance
+
+See [INSTALL_git](INSTALL_git.md) for detailed tag management, rollback strategies, and repository workflows.
 
 ```bash
 git gc --aggressive --prune=now

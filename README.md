@@ -54,6 +54,7 @@ Created: Dave Gutz, 2024-Dec-25
 | [INSTALL_claude_code](INSTALL_claude_code.md) | Claude Code CLI installation and Anthropic login |
 | [INSTALL_Arduino](INSTALL_Arduino.md) | Arduino IDE, SAMD boards, libraries, and dark theme |
 | [INSTALL_zoxide](INSTALL_zoxide.md) | Zoxide smart directory jumper installation and shell integration |
+| [INSTALL_git](INSTALL_git.md) | Git CLI configuration, tagging, rollback, and repository workflows |
 
 ---
 
