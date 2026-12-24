@@ -227,6 +227,7 @@ sudo apt install xsel
 sudo apt install -y pavucontrol        # for myPyScreencast
 sudo apt install -y thunar
 sudo apt install -y nautilus
+sudo apt install kde-config-gtk-style
 pavucontrol  # defaults to low volume — set to 100% for screencasting.
 ```
 
