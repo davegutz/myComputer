@@ -13,11 +13,31 @@ Example:
 """
 
 import os
+import re
 import sys
 import shutil
 import argparse
 import subprocess
 from pathlib import Path
+
+VIMEO_UNLISTED_RE = re.compile(
+    r"^https?://(?:www\.)?vimeo\.com/(?:videos?/)?(\d+)/([\da-fA-F]{10})(?:[/?#].*)?$"
+)
+
+
+def normalize_vimeo_url(url, use_cookies=False):
+    """Convert unlisted vimeo.com/<id>/<hash> URLs to player.vimeo.com when unauthenticated.
+
+    Recent yt-dlp versions route vimeo.com/<id>/<hash> URLs through Vimeo's 'web' API client,
+    which requires login cookies, whereas Vimeo's player URL works directly with the hash.
+    """
+    if use_cookies:
+        return url
+    match = VIMEO_UNLISTED_RE.match(url)
+    if match:
+        video_id, unlisted_hash = match.groups()
+        return f"https://player.vimeo.com/video/{video_id}?h={unlisted_hash}"
+    return url
 
 def check_dependencies():
     """Verify that yt-dlp and ffmpeg are installed."""
@@ -57,9 +77,11 @@ def collect_urls(inputs):
 
     return urls
 
-def download_video(url, output_dir):
+def download_video(url, output_dir, cookies_from_browser=None, cookies=None):
     """Download a video using yt-dlp with best quality merged into MP4."""
     output_template = str(output_dir / "%(title)s.%(ext)s")
+    use_cookies = bool(cookies_from_browser or cookies)
+    fetch_url = normalize_vimeo_url(url, use_cookies=use_cookies)
 
     cmd = [
         "yt-dlp",
@@ -68,11 +90,17 @@ def download_video(url, output_dir):
         "--output", output_template,
         "--no-mtime",
         "--console-title",
-        url
     ]
+    if cookies_from_browser:
+        cmd.extend(["--cookies-from-browser", cookies_from_browser])
+    if cookies:
+        cmd.extend(["--cookies", str(Path(cookies).expanduser().resolve())])
+    cmd.append(fetch_url)
 
     print(f"\n=======================================================")
     print(f" Fetching: {url}")
+    if fetch_url != url:
+        print(f" Player:   {fetch_url}")
     print(f" Target:   {output_dir}")
     print(f"=======================================================\n")
 
@@ -87,11 +115,16 @@ def parse_args():
   python3 download_video.py "https://vimeo.com/12345678"
   python3 download_video.py videos.txt
   python3 download_video.py -o /media/daveg/Lib/Videos/Yoga/CoastToCoast2021 videos.txt
+  python3 download_video.py --cookies-from-browser chrome videos.txt
 """
     )
     parser.add_argument("inputs", nargs="*", help="Video URLs or text file(s) containing URLs")
     parser.add_argument("-o", "--output-dir", "-d", "--dir", default=None,
                         help="Target directory to save downloaded videos (defaults to current directory, or ~/Music if run from home)")
+    parser.add_argument("--cookies-from-browser", default=None,
+                        help="Browser to read cookies from (e.g., chrome, firefox) for login-required videos")
+    parser.add_argument("--cookies", default=None,
+                        help="Path to a Netscape-format cookies.txt file for login-required videos")
     return parser.parse_args()
 
 def main():
@@ -122,7 +155,12 @@ def main():
 
     for idx, url in enumerate(urls, 1):
         print(f"\n[{idx}/{len(urls)}] Processing: {url}")
-        if download_video(url, target_dir):
+        if download_video(
+            url,
+            target_dir,
+            cookies_from_browser=args.cookies_from_browser,
+            cookies=args.cookies,
+        ):
             successful += 1
         else:
             failed.append(url)
@@ -133,6 +171,8 @@ def main():
         print(f"Failed ({len(failed)}):")
         for f in failed:
             print(f"  • {f}")
+        if not (args.cookies_from_browser or args.cookies) and any("vimeo.com" in f for f in failed):
+            print("\nTip: For login-restricted Vimeo videos, try --cookies-from-browser chrome (or --cookies cookies.txt).")
     print(f"Files saved in: {target_dir}")
     print("-------------------------------------------------------")
 

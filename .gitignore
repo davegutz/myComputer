@@ -2,3 +2,4 @@
 rclone-error.log
 *.ods#
 *.ods#
+*.pyc
