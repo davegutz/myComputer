@@ -2,7 +2,7 @@
 
 Using OS-level XKB keyboard settings avoids web-app input bugs (such as Google Sheets intercepting `'` or breaking Google Input Tools) and works consistently across browsers, terminals, and desktop apps.
 
-**Both** **Compose Key** and **US International with dead keys** are standard XKB features and work identically across **KDE Plasma**, **Xfce**, and **COSMIC**.
+**Both** **Compose Key** and **US International with dead keys** are standard XKB features and work identically across **KDE Plasma**, **Xfce**, and **COSMIC**.  Use only one.
 
 - **Recommended: Compose Key** — identical keystrokes on all three desktops, supports `char + '` order (as well as `' + char`), and never interferes with typing normal apostrophes (`'`) in code or English.
 - **Alternative: US International with dead keys** — faster for continuous Spanish typing (`'` followed by a vowel), with an `AltGr dead keys` variant if you want `'` to stay a normal apostrophe unless holding Right Alt.
