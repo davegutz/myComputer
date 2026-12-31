@@ -1,8 +1,8 @@
-# Accented & Spanish Keyboard Setup (Lubuntu Plasma, Lubuntu Xfce, CachyOS COSMIC)
+# Accented & Spanish Keyboard Setup (Lubuntu Plasma, Lubuntu LXQt, CachyOS COSMIC)
 
 Using OS-level XKB keyboard settings avoids web-app input bugs (such as Google Sheets intercepting `'` or breaking Google Input Tools) and works consistently across browsers, terminals, and desktop apps.
 
-**Both** **Compose Key** and **US International with dead keys** are standard XKB features and work identically across **KDE Plasma**, **Xfce**, and **COSMIC**.  Use only one.
+**Both** **Compose Key** and **US International with dead keys** are standard XKB features and work identically across **KDE Plasma**, **LXQt**, and **COSMIC**.  Use only one.
 
 - **Recommended: Compose Key** — identical keystrokes on all three desktops, supports `char + '` order (as well as `' + char`), and never interferes with typing normal apostrophes (`'`) in code or English.
 - **Alternative: US International with dead keys** — faster for continuous Spanish typing (`'` followed by a vowel), with an `AltGr dead keys` variant if you want `'` to stay a normal apostrophe unless holding Right Alt.
@@ -16,7 +16,7 @@ Using OS-level XKB keyboard settings avoids web-app input bugs (such as Google S
 | Distribution / Desktop | Display Server | Compose Key | US International Layout | Chrome Wayland Flag |
 |---|---|---|---|---|
 | **Lubuntu (KDE Plasma 5.27)** | Wayland | **System Settings → Input Devices → Keyboard → Advanced** → *Position of Compose key* | **System Settings → Input Devices → Keyboard → Layouts** → *English (US, intl., with dead keys)* | Recommended if accents fail in Chrome |
-| **Lubuntu (Xfce)** | X11 | **Settings → Keyboard → Layout** → uncheck *Use system defaults* → **Compose key** | Same **Layout** tab → **Add** → *English (US, intl., with dead keys)* | Not needed (X11) |
+| **Lubuntu (LXQt)** | X11 | `localectl` + LXQt **Session Settings → Autostart** (`setxkbmap -option compose:ralt`) | **Preferences → LXQt Settings → Keyboard and Mouse → Keyboard Layout** → **Add** → *English (US, intl., with dead keys)* | Not needed (X11) |
 | **CachyOS (COSMIC)** | Wayland | **COSMIC Settings → Input Devices → Keyboard → Special Character Entry → Compose Key** | **COSMIC Settings → Input Devices → Keyboard → Input Sources** → *English (US, intl., with dead keys)* | Recommended if accents fail in Chrome |
 
 ---
@@ -39,28 +39,44 @@ Using OS-level XKB keyboard settings avoids web-app input bugs (such as Google S
 
 ---
 
-## 2. Lubuntu with Xfce (X11)
+## 2. Lubuntu with LXQt (X11)
 
 ### Option A: Compose Key
-1. Open **Settings → Keyboard** (or run `xfce4-keyboard-settings`) and select the **Layout** tab.
-2. Uncheck **Use system defaults**.
-3. Set the **Compose key** option (e.g., **Right Alt**, **Menu**, or **Right Win**).
+1. Apply immediately for the current session (e.g., **Right Alt**; alternatives: `compose:menu`, `compose:rwin`):
+   ```bash
+   setxkbmap -option compose:ralt
+   setxkbmap -query   # should show: options: compose:ralt
+   ```
+2. Persist system-wide for X11:
+   ```bash
+   sudo localectl set-x11-keymap us "" "" compose:ralt
+   ```
+3. Add an LXQt Autostart entry (ensures LXQt keeps the option on login):
+   - Open **Preferences → LXQt Settings → Session Settings → Autostart → Add**
+   - **Name:** `Compose Key`
+   - **Command:** `setxkbmap -option compose:ralt`
 
-CLI equivalent:
+CLI equivalent (`~/.config/autostart/compose-key.desktop`):
 ```bash
-xfconf-query -c keyboard-layout -p /Default/XkbOptions -s "compose:ralt"
-# Alternatives: compose:menu, compose:rwin
+mkdir -p ~/.config/autostart
+cat <<'EOF' > ~/.config/autostart/compose-key.desktop
+[Desktop Entry]
+Type=Application
+Name=Compose Key
+Exec=setxkbmap -option compose:ralt
+OnlyShowIn=LXQt;
+EOF
 ```
 
 ### Option B: US International with Dead Keys
-1. On the same **Layout** tab (with **Use system defaults** unchecked), click **Add**.
-2. Expand **English (US)** and select **English (US, intl., with dead keys)** (or **English (intl., with AltGr dead keys)**).
-3. Click **OK**.
+1. Open **Preferences → LXQt Settings → Keyboard and Mouse** (or run `lxqt-config-input`) and select the **Keyboard Layout** tab.
+2. Click **Add**, choose **English (US)**, and select **English (US, intl., with dead keys)** (or **English (intl., with AltGr dead keys)**).
+3. Click **Apply**.
 
 CLI equivalent:
 ```bash
-xfconf-query -c keyboard-layout -p /Default/XkbLayout -s "us"
-xfconf-query -c keyboard-layout -p /Default/XkbVariant -s "intl"
+setxkbmap -layout us -variant intl
+sudo localectl set-x11-keymap us "" intl
 # Or "altgr-intl" for AltGr dead keys
 ```
 

@@ -585,7 +585,7 @@ See [INSTALL_zoxide](INSTALL_zoxide.md) for zoxide smart directory navigation se
 
 ## 20. Accented / Spanish Keyboard
 
-See [INSTALL_accented_keyboard](INSTALL_accented_keyboard.md) for Compose Key and US International dead-key setup across Lubuntu (Plasma & Xfce) and Chrome on Wayland.
+See [INSTALL_accented_keyboard](INSTALL_accented_keyboard.md) for Compose Key and US International dead-key setup across Lubuntu (Plasma & LXQt) and Chrome on Wayland.
 
 ---
 
