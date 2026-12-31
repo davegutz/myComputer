@@ -1,7 +1,7 @@
-# Installing Lubuntu 24.04
+# Installing Lubuntu 24.04 (Xfce / LXQt)
 
 **Hardware:** Lenovo Laptop
-**OS:** Lubuntu 24.04 (LXQt desktop, X11/Xorg)
+**OS:** Lubuntu 24.04 (Xfce / LXQt desktop, X11/Xorg)
 **Purpose:** General workstation
 
 > Lubuntu is Ubuntu-based. It lacks `snapd` by default — install it first.
@@ -30,7 +30,12 @@
 - [13. Optional Tools](#13-optional-tools)
 - [14. GPU Screen Recorder (Wayland Screencasting)](#14-gpu-screen-recorder-wayland-screencasting)
 - [15. Moving from GNOME / X to Plasma / Wayland](#15-moving-from-gnome--x-to-plasma--wayland)
-- [16. Work In Progress](#16-work-in-progress)
+- [16. Chrome Remote Desktop](#16-chrome-remote-desktop)
+- [17. noMachine Desktop Share](#17-nomachine-desktop-share)
+- [18. Security Camera (motion / motionEye)](#18-security-camera-motion--motioneye)
+- [19. zoxide](#19-zoxide)
+- [20. Accented / Spanish Keyboard](#20-accented--spanish-keyboard)
+- [21. Work In Progress](#21-work-in-progress)
 
 ---
 
@@ -81,7 +86,7 @@ sudo apt install -y plasma-desktop
 > 
 > **Lubuntu-style menu:** To keep the familiar Lubuntu/LXQt menu feel inside Plasma, right-click the Application Launcher ("Start" icon) on the panel, choose **Show Alternatives...**, and select **Application Menu** (traditional cascading categories).
 >
-> *For detailed migration instructions from GDM/X11, SDDM Wayland configuration, and Wayland CLI display tools, see [INSTALL_Lubuntu_Plasma](INSTALL_Lubuntu_Plasma.md).*
+> *For detailed migration instructions from GDM/X11, SDDM Wayland configuration, and Wayland CLI display tools, see [INSTALL_24.04_Lubuntu_Plasma](INSTALL_24.04_Lubuntu_Plasma.md).*
 
 
 ### Sleep & Wake Configuration for Ryzen Mini PC (Minisforum Venus / rEFInd):
@@ -553,7 +558,7 @@ See [INSTALL_gpu_screen_recorder](INSTALL_gpu_screen_recorder.md) for GPU Screen
 ---
 
 ## 15. Moving from GNOME / X to Plasma / Wayland
-See [INSTALL_Lubuntu_Plasma](INSTALL_Lubuntu_Plasma.md) for full instructions on migrating to KDE Plasma on Wayland, SDDM configuration, and display management.
+See [INSTALL_24.04_Lubuntu_Plasma](INSTALL_24.04_Lubuntu_Plasma.md) for full instructions on migrating to KDE Plasma on Wayland, SDDM configuration, and display management.
 
 ---
 
@@ -578,7 +583,13 @@ See [INSTALL_zoxide](INSTALL_zoxide.md) for zoxide smart directory navigation se
 
 ---
 
-## 20. Work In Progress
+## 20. Accented / Spanish Keyboard
+
+See [INSTALL_accented_keyboard](INSTALL_accented_keyboard.md) for Compose Key and US International dead-key setup across Lubuntu (Plasma & Xfce) and Chrome on Wayland.
+
+---
+
+## 21. Work In Progress
 
 
 ### Improved HandBrake (Encrypted DVD Ripping)

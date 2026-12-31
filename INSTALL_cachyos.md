@@ -488,6 +488,10 @@ Restart.
 
 See https://github.com/tropicbliss/cosmic-ext-applet-caffeine and follow the README.
 
+### Accented / Spanish Keyboard
+
+See [INSTALL_accented_keyboard](INSTALL_accented_keyboard.md) for COSMIC Compose Key, US International dead-key layout, and Chrome Wayland flag setup.
+
 ---
 
 ## 14. Utilities

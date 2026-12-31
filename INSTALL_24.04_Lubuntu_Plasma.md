@@ -1,4 +1,4 @@
-# Moving from GNOME / X to Plasma / Wayland (Lubuntu)
+# Moving from GNOME / X to Plasma / Wayland (Lubuntu 24.04)
 
 > **Hardware Recommendation:** Moving to KDE Plasma is recommended for **powerful PCs only**. Specifically, do **NOT** install this on resource-constrained machines like Lenovo 4 GiB RAM laptops; maintain the lightweight default LXQt environment on those machines to avoid memory exhaustion.
 
@@ -130,6 +130,7 @@ echo "UUID=e8fdea26-3474-417c-a1cf-73b7c2725a92 /media/daveg/Lib ext4 defaults,n
 
 - **Screen Locking:** Replace X11-dependent tools (`xsecurelock`, `xautolock`, `xscreensaver`) with Plasma's native screen lock. Configure in **System Settings → Screen Locking** (`kscreenlocker`).
 - **Keyboard Mappings:** `xmodmap` does not affect native Wayland applications. For custom keys (such as backlight toggle on Scroll Lock), configure shortcuts via **System Settings → Shortcuts** or create `udev` / `hwdb` rules.
+- **Accented / Spanish Keyboard:** See [INSTALL_accented_keyboard](INSTALL_accented_keyboard.md) for Compose Key, US International dead-key layout, and Chrome Wayland flag setup.
 - **Session Cleanup:**
   ```bash
   # Terminate any lingering user session when switching managers:

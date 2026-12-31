@@ -15,7 +15,7 @@ Created: Dave Gutz, 2024-Dec-25
 |-------|----------|----|---------|
 | [INSTALL_24.04_Ubuntu](INSTALL_24.04_Ubuntu.md) | HP Omen 15" 2022 | Ubuntu 24.04 LTS | Primary reference guide; Plex server |
 | [INSTALL_24.04_PopOS_Dual_Boot](INSTALL_24.04_PopOS_Dual_Boot.md) | HP Omen 15" 2022 | Pop!_OS 24.04 COSMIC | Dual-boot with Windows |
-| [INSTALL_24.04_Lubuntu](INSTALL_24.04_Lubuntu.md) | Lenovo Laptop | Lubuntu 24.04 | General workstation; LXQt desktop |
+| [INSTALL_24.04_Lubuntu_Xfce](INSTALL_24.04_Lubuntu_Xfce.md) | Lenovo Laptop | Lubuntu 24.04 | General workstation; Xfce / LXQt desktop |
 | [INSTALL_Ubuntu_Venus_Dual_Boot](INSTALL_Ubuntu_Venus_Dual_Boot.md) | Venus UM773 Lite | Ubuntu 22.04 LTS | Dual-boot with Windows 11 |
 | [INSTALL_Windows_11_Venus](INSTALL_Windows_11_Venus.md) | Venus UM773 Lite | Windows 11 | Windows setup and apps |
 
@@ -46,7 +46,7 @@ Created: Dave Gutz, 2024-Dec-25
 | [INSTALL_PuTTY](INSTALL_PuTTY.md) | PuTTY serial communication and terminal setup |
 | [INSTALL_Alternate_Python](INSTALL_Alternate_Python.md) | Compiling alternate Python versions from source |
 | [INSTALL_Python_Projects](INSTALL_Python_Projects.md) | Python development environment and venvs |
-| [INSTALL_Lubuntu_Plasma](INSTALL_Lubuntu_Plasma.md) | KDE Plasma on Wayland migration & display management for Lubuntu |
+| [INSTALL_24.04_Lubuntu_Plasma](INSTALL_24.04_Lubuntu_Plasma.md) | KDE Plasma on Wayland migration & display management for Lubuntu 24.04 |
 | [INSTALL_pihole](INSTALL_pihole.md) | Pi-hole DNS ad-blocking server deployment via Docker |
 | [INSTALL_visual_studio](INSTALL_visual_studio.md) | Visual Studio Code, Particle Workbench setup, extensions, and USB permissions |
 | [INSTALL_gpu_screen_recorder](INSTALL_gpu_screen_recorder.md) | GPU Screen Recorder hardware-accelerated screencasting on Wayland |
@@ -55,6 +55,7 @@ Created: Dave Gutz, 2024-Dec-25
 | [INSTALL_Arduino](INSTALL_Arduino.md) | Arduino IDE, SAMD boards, libraries, and dark theme |
 | [INSTALL_zoxide](INSTALL_zoxide.md) | Zoxide smart directory jumper installation and shell integration |
 | [INSTALL_git](INSTALL_git.md) | Git CLI configuration, tagging, rollback, and repository workflows |
+| [INSTALL_accented_keyboard](INSTALL_accented_keyboard.md) | Compose Key and US International accented/Spanish keyboard setup (Plasma, Xfce, COSMIC) |
 
 ---
 
@@ -62,7 +63,7 @@ Created: Dave Gutz, 2024-Dec-25
 
 - **Starting fresh on Ubuntu?** → [INSTALL_24.04_Ubuntu](INSTALL_24.04_Ubuntu.md)
 - **Pop!_OS with COSMIC desktop?** → [INSTALL_24.04_PopOS_Dual_Boot](INSTALL_24.04_PopOS_Dual_Boot.md)
-- **Lenovo laptop?** → [INSTALL_Lubuntu_24.04](INSTALL_Lubuntu_24.04.md)
+- **Lenovo laptop?** → [INSTALL_24.04_Lubuntu_Xfce](INSTALL_24.04_Lubuntu_Xfce.md)
 - **Venus Mini PC?** → [INSTALL_Ubuntu_Venus_Dual_Boot](INSTALL_Ubuntu_Venus_Dual_Boot.md)
 - **Windows setup?** → [INSTALL_Windows_11_Venus](INSTALL_Windows_11_Venus.md)
 
