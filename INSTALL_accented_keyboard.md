@@ -11,6 +11,52 @@ Using OS-level XKB keyboard settings avoids web-app input bugs (such as Google S
 
 ---
 
+## Quickstart (CLI One-Shot — Compose Key = Right Alt)
+
+Each block below sets **Right Alt** as the Compose Key (`compose:ralt`; substitute `compose:menu` or `compose:rwin` if preferred), makes it persistent across logins, and applies it right away.
+
+Test immediately by tapping keys sequentially (do not hold): **Right Alt**, `a`, `'` → `á` | **Right Alt**, `n`, `~` → `ñ` | **Right Alt**, `?`, `?` → `¿`.
+
+### Lubuntu with LXQt (X11)
+Active immediately + persistent across logins (no restart or re-login needed):
+```bash
+mkdir -p ~/.config/autostart
+cat <<'EOF' > ~/.config/autostart/compose-key.desktop
+[Desktop Entry]
+Type=Application
+Name=Compose Key
+Exec=setxkbmap -option compose:ralt
+OnlyShowIn=LXQt;
+EOF
+setxkbmap -option compose:ralt
+setxkbmap -query
+```
+*(Should show `options: compose:ralt`.)*
+
+### Lubuntu with KDE Plasma (5.27, Wayland)
+Writes `~/.config/kxkbrc` and signals KWin/Plasma to reload immediately (log out and back in if an already-open app doesn't pick it up):
+```bash
+kwriteconfig5 --file kxkbrc --group Layout --key ResetOldOptions true
+kwriteconfig5 --file kxkbrc --group Layout --key Options "compose:ralt"
+dbus-send --session --type=signal /Layouts org.kde.keyboard.reloadConfig
+dbus-send --session --type=method_call --dest=org.kde.KWin /KWin org.kde.KWin.reconfigure
+```
+
+### CachyOS with COSMIC (Wayland)
+Updates `~/.config/cosmic/com.system76.CosmicComp/v1/xkb_config` (COSMIC watches this file and usually applies it immediately; if not, log out and back in):
+```bash
+cfg=~/.config/cosmic/com.system76.CosmicComp/v1/xkb_config
+if [ -f "$cfg" ]; then
+  sed -i -E 's/options: (None|Some\([^)]*\)),/options: Some("compose:ralt"),/' "$cfg"
+else
+  mkdir -p "$(dirname "$cfg")"
+  printf '(\n    rules: "",\n    model: "pc105",\n    layout: "us",\n    variant: "",\n    options: Some("compose:ralt"),\n)\n' > "$cfg"
+fi
+grep 'options:' "$cfg"
+```
+
+---
+
 ## Quick Comparison
 
 | Distribution / Desktop | Display Server | Compose Key | US International Layout | Chrome Wayland Flag |
