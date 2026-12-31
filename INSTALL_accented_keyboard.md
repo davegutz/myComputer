@@ -79,6 +79,9 @@ xfconf-query -c keyboard-layout -p /Default/XkbVariant -s "intl"
 
 *(COSMIC stores XKB settings in `~/.config/cosmic/com.system76.CosmicComp/v1/xkb_config`.)*
 
+Modified: .config/cosmic/com.system76.CosmicComp/v1/xkb_config — changed a single line:
+      • options: None, → options: Some("compose:ralt"),
+
 ---
 
 ## 4. Chrome / Chromium on Wayland (Plasma & COSMIC)
